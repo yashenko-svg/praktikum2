@@ -7,12 +7,29 @@ document.getElementById("registrationForm").addEventListener("submit", function 
     const password = document.getElementById("password").value.trim();
     const errorMessage = document.getElementById("errorMessage");
 
+    // Перевірка на заповненість
     if (!firstName || !lastName || !email || !password) {
         errorMessage.style.color = "red";
-        errorMessage.textContent = "Будь ласка, заповніть усі поля!";
+        errorMessage.textContent = "Усі поля обовʼязкові для заповнення!";
         return;
     }
 
+    // Перевірка email
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+        errorMessage.style.color = "red";
+        errorMessage.textContent = "Введіть коректну електронну адресу!";
+        return;
+    }
+
+    // Перевірка пароля
+    if (password.length < 6) {
+        errorMessage.style.color = "red";
+        errorMessage.textContent = "Пароль має містити щонайменше 6 символів!";
+        return;
+    }
+
+    // Успішна перевірка
     errorMessage.style.color = "green";
-    errorMessage.textContent = "Форма успішно відправлена!";
+    errorMessage.textContent = "Реєстрація успішна!";
 });
